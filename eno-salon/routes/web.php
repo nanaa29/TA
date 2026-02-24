@@ -18,6 +18,11 @@ Route::get('/kontak', function () {
 Route::get('/riwayat', function () {
     return view('public.riwayat');
 })->name('riwayat');
+   
+
+
+
+
 
 Route::get('/dashboard', function () {
     return view('dashboard');
