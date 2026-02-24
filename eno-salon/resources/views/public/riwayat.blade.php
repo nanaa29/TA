@@ -155,11 +155,26 @@
     
     <div class="table-wrapper">
 
-        @if(isset($bookings) && $bookings->count() == 0)
-            <div class="empty">
-                Tidak ada riwayat booking.
-            </div>
-        @elseif(isset($bookings))
+    {{-- FORM CEK EMAIL --}}
+    <form method="GET" action="{{ route('riwayat') }}" style="margin-bottom:30px;">
+        <input type="email" 
+               name="email" 
+               placeholder="Masukkan email Anda"
+               value="{{ request('email') }}"
+               required
+               style="padding:10px; width:300px; border-radius:8px; border:1px solid #ccc;">
+
+        <button type="submit" 
+                style="padding:10px 20px; border:none; background:#d27a9d; color:white; border-radius:8px;">
+            Cek
+        </button>
+    </form>
+
+    {{-- KETIKA EMAIL DIKIRIM --}}
+    @if(request('email'))
+
+        @if(isset($bookings) && $bookings->count() > 0)
+
             <table>
                 <thead>
                     <tr>
@@ -190,13 +205,20 @@
                     @endforeach
                 </tbody>
             </table>
+
         @else
             <div class="empty">
-                Masukkan email Anda untuk melihat riwayat booking.
+                Tidak ada riwayat booking ditemukan untuk email tersebut.
             </div>
         @endif
 
-    </div>
+    @else
+        <div class="empty">
+            Masukkan email Anda untuk melihat riwayat booking.
+        </div>
+    @endif
+
+</div>
 
 </div>
 
